@@ -42,3 +42,28 @@ document.addEventListener("DOMContentLoaded", () => {
     navWrapper.style.display = show ? "block" : "none";
   };
 });
+
+ const registerForm = document.getElementById("registerForm");
+if (registerForm) {
+  registerForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const password = document.getElementById("password").value;
+    const confirmPassword = document.getElementById("confirm-password").value;
+
+    if (password !== confirmPassword) {
+      alert("Passwords do not match!");
+      return;
+    }
+
+    window.location.href = "login.html";
+  });
+}
+
+const loginForm = document.getElementById("loginForm");
+if (loginForm) {
+  loginForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    window.location.href = "home.html";
+  });
+}
