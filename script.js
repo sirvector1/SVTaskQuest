@@ -43,13 +43,26 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 });
 
- const registerForm = document.getElementById("registerForm");
+ function isStrongPassword(password) {
+  const hasMinLength = password.length >= 8;
+  const hasUppercase = /[A-Z]/.test(password);
+  const hasNumber = /\d/.test(password);
+  const hasSymbol = /[^A-Za-z0-9\s]/.test(password);
+  return hasMinLength && hasUppercase && hasNumber && hasSymbol;
+}
+
+const registerForm = document.getElementById("registerForm");
 if (registerForm) {
   registerForm.addEventListener("submit", function (e) {
     e.preventDefault();
 
     const password = document.getElementById("password").value;
     const confirmPassword = document.getElementById("confirm-password").value;
+
+    if (!isStrongPassword(password)) {
+      alert("Password must be at least 8 characters long and contain an uppercase letter, a number, and a symbol.");
+      return;
+    }
 
     if (password !== confirmPassword) {
       alert("Passwords do not match!");
